@@ -14,7 +14,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir } from 'node:fs/promises';
-import { join, relative, sep } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OUT_DIR = fileURLToPath(new URL('../out/', import.meta.url));
@@ -28,9 +28,8 @@ const INLINE_SCRIPT = /<script(?![^>]*\ssrc[\s=])([^>]*)>([\s\S]*?)<\/script>/gi
 // bytes, so the CSP slots in directly behind it.
 const HEAD_ANCHOR = /(<head[^>]*>\s*(?:<meta\s+charSet=(?:"[^"]*"|'[^']*')\s*\/?>)?)/i;
 
-// Hosts AdSense reaches for. Applied only to the pages that actually carry the
-// tag (see ADS_PATH) — the portfolio pages keep the tighter policy, so a
-// compromise of an ad host cannot reach the home page.
+// Hosts AdSense reaches for. The tag loads site-wide (root layout), so every
+// page gets these.
 const ADS = {
   script: [
     'https://pagead2.googlesyndication.com',
@@ -76,12 +75,12 @@ function policy(hashes, ads = false) {
     `media-src 'self'`,
     `manifest-src 'self'`,
     // Ads render inside Google-served iframes; without frame-src they are
-    // blocked outright. Absent the ad pages, nothing may be framed at all.
+    // blocked outright.
     `frame-src ${ads ? ADS.frame.join(' ') : "'none'"}`,
     `object-src 'none'`,
     `base-uri 'self'`,
     // No form of ours is ever submitted — the contact form only opens a wa.me
-    // URL. Ad pages must allow the ad frames' own click-through posts.
+    // URL. Ads need their frames' own click-through posts.
     `form-action ${ads ? "'self' https:" : "'none'"}`,
     `upgrade-insecure-requests`,
   ].join('; ');
@@ -97,17 +96,10 @@ async function htmlFiles(dir) {
   return found;
 }
 
-// Only /blog carries the AdSense tag — see src/lib/adsense.ts. Keyed on the
-// path segment rather than on the markup, because an ad unit with no slot ID
-// yet renders nothing — matching on markup would leave those pages with a
-// policy too tight for the day the slot is filled in.
-const ADS_PATH = 'blog';
-
 async function applyTo(file) {
   const html = await readFile(file, 'utf8');
-  // `relative` returns platform separators, so split on `sep` rather than a
-  // hardcoded slash — the check has to hold on Windows and in CI alike.
-  const ads = relative(OUT_DIR, file).split(sep).includes(ADS_PATH);
+  // The AdSense tag is in the root layout, so every page needs the ad hosts.
+  const ads = true;
 
   // Running twice over the same out/ would otherwise stack a second policy,
   // and two CSP tags intersect rather than replace — the page would break.

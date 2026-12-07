@@ -1,9 +1,8 @@
 /**
- * AdSense wiring for the blog.
+ * AdSense wiring.
  *
- * Ads are confined to `/blog` and the article pages — the portfolio surfaces
- * (home, `/journey`) stay clean, since those are what clients and recruiters
- * land on.
+ * The tag loads site-wide from the root layout, so Auto ads can place units on
+ * every page. The blog additionally carries hand-placed units (AD_SLOTS below).
  *
  * The publisher ID is the same account already declared in
  * `public/app-ads.txt`. It is a public value — it ships in the page markup on

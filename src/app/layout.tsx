@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Poppins, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE, absoluteUrl } from "@/lib/site";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
+import AdSenseScript from "@/components/ads/AdSenseScript";
 import Background from "@/components/Background";
 import BackgroundLayer from "@/components/three/BackgroundLayer";
 import CustomCursor from "@/components/CustomCursor";
@@ -56,6 +58,8 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
+  // AdSense site ownership verification, alongside the site-wide ad tag below.
+  other: { 'google-adsense-account': ADSENSE_CLIENT },
 };
 
 export default function RootLayout({
@@ -94,6 +98,8 @@ export default function RootLayout({
         </MotionProvider>
         <div aria-hidden className="vignette" />
         <div aria-hidden className="film-grain" />
+        {/* Site-wide AdSense tag: Auto ads places units on every page. */}
+        <AdSenseScript />
       </body>
     </html>
   );

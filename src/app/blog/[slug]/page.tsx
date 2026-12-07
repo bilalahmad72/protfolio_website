@@ -10,7 +10,6 @@ import { blogPostingSchema, breadcrumbSchema } from '@/lib/schema';
 import Breadcrumbs from '@/components/seo/Breadcrumbs';
 import Navbar from '@/components/sections/Navbar';
 import Footer from '@/components/sections/Footer';
-import AdSenseScript from '@/components/ads/AdSenseScript';
 import AdUnit from '@/components/ads/AdUnit';
 import { AD_SLOTS } from '@/lib/adsense';
 
@@ -88,7 +87,6 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
   return (
     <>
-      <AdSenseScript />
       <JsonLd data={blogPostingSchema(post)} />
       <JsonLd
         data={breadcrumbSchema([
