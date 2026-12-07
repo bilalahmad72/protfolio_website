@@ -19,7 +19,7 @@ export interface Game {
 export const games: Game[] = [
   {
     id: 'arrow-unwind',
-    title: 'Arrow Unwind: Puzzle Escape',
+    title: 'Arrow Escape Puzzle: Unwind',
     genre: 'Arrow-escape puzzle',
     description:
       'Tap an arrow and it slides out the way its head points, but only if the path is clear. Boards grow from square to wide and tall, with a boss level every 10 levels. Every generated board is checked to be solvable, stars reward fewer mistakes, and a hint always points to a free arrow.',
