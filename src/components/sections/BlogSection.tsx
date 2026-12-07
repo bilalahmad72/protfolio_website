@@ -90,7 +90,7 @@ export default function BlogSection() {
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
           <SectionHeading
-            kicker="06 — Writing"
+            kicker="07 — Writing"
             title="Notes from the"
             accent="build log"
             subtitle="Deep-dives, tutorials, and insights on mobile architecture and web architectures."
@@ -167,7 +167,7 @@ export default function BlogSection() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
-          kicker="06 — Writing"
+          kicker="07 — Writing"
           title="Notes from the"
           accent="build log"
           subtitle="Deep-dives, tutorials, and insights on mobile architecture and web architectures."

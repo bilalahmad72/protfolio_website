@@ -7,6 +7,7 @@ import Navbar from '@/components/sections/Navbar';
 import Hero from '@/components/sections/Hero';
 import Skills from '@/components/sections/Skills';
 import Projects from '@/components/sections/Projects';
+import Games from '@/components/sections/Games';
 import Journey from '@/components/sections/Journey';
 import Experience from '@/components/sections/Experience';
 import Testimonials from '@/components/sections/Testimonials';
@@ -35,6 +36,8 @@ export default function Home() {
       <Skills />
       <SectionRule />
       <Projects />
+      <SectionRule />
+      <Games />
       <SectionRule />
       <Journey />
       <SectionRule />

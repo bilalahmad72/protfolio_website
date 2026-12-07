@@ -32,6 +32,9 @@ export function personSchema() {
       'Firebase',
       'PostgreSQL',
       'Mobile App Development',
+      'Flame Engine',
+      'Mobile Game Development',
+      'Puzzle Game Design',
     ],
     address: {
       '@type': 'PostalAddress',

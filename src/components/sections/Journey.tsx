@@ -19,7 +19,7 @@ export default function Journey() {
     <section id="journey" className="section-y relative overflow-hidden">
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          kicker="03 — Background"
+          kicker="04 — Background"
           title="My journey as a"
           accent="Flutter developer"
           subtitle="Eight roles across six countries, and a stack of apps live on both stores. The short version is below."

@@ -38,7 +38,7 @@ export default function Experience() {
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          kicker="04 — Track record"
+          kicker="05 — Track record"
           title="4+ years of"
           accent="shipping"
           subtitle="The highlights of each role. Open any one for the full breakdown — responsibilities, tech stack and what shipped."

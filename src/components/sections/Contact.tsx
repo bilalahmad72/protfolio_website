@@ -67,7 +67,7 @@ export default function Contact() {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeading
-          kicker="07 — Get in touch"
+          kicker="08 — Get in touch"
           title="Let us build"
           accent="something good"
           subtitle="Get in touch for opportunities, collaboration, or just to say hi."
